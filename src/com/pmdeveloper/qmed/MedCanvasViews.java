@@ -22,14 +22,18 @@ public final class MedCanvasViews {
     public static class AuroraBackdropView extends View {
         private final boolean lightMode;
         private final Paint orbPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+        private final Paint rimPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
         private int lastW = -1;
         private int lastH = -1;
         private Shader[] orbShaders;
         private float[] orbCx, orbCy, orbR;
+        private Shader[] sphereShaders;
+        private float[] spCx, spCy, spR;
 
         public AuroraBackdropView(Context ctx, boolean light) {
             super(ctx);
             this.lightMode = light;
+            rimPaint.setStyle(Paint.Style.STROKE);
         }
 
         private void prepareOrbs(int w, int h) {
@@ -58,6 +62,20 @@ public final class MedCanvasViews {
                         new int[]{ cols[i], Color.argb(0, Color.red(cols[i]), Color.green(cols[i]), Color.blue(cols[i])) },
                         new float[]{ 0f, 1f }, Shader.TileMode.CLAMP);
             }
+            spCx = new float[]{ w * 0.88f, w * 0.10f, w * 0.78f };
+            spCy = new float[]{ h * 0.22f, h * 0.58f, h * 0.78f };
+            spR  = new float[]{ w * 0.16f, w * 0.13f, w * 0.20f };
+            sphereShaders = new Shader[3];
+            for (int i = 0; i < 3; i++) {
+                float r = spR[i];
+                int hi = lightMode ? Color.argb(105, 255, 255, 255) : Color.argb(52, 165, 243, 252);
+                int mid = lightMode ? Color.argb(30, 13, 148, 136) : Color.argb(24, 20, 184, 166);
+                int edge = lightMode ? Color.argb(10, 255, 255, 255) : Color.argb(6, 45, 212, 191);
+                sphereShaders[i] = new RadialGradient(
+                        spCx[i] - r * 0.34f, spCy[i] - r * 0.34f, r * 1.15f,
+                        new int[]{ hi, mid, edge },
+                        new float[]{ 0f, 0.58f, 1f }, Shader.TileMode.CLAMP);
+            }
         }
 
         @Override
@@ -74,8 +92,17 @@ public final class MedCanvasViews {
                     orbPaint.setShader(orbShaders[i]);
                     canvas.drawCircle(orbCx[i], orbCy[i], orbR[i], orbPaint);
                 }
-                orbPaint.setShader(null);
             }
+            if (sphereShaders != null) {
+                rimPaint.setStrokeWidth(Math.max(1.5f, getResources().getDisplayMetrics().density));
+                rimPaint.setColor(lightMode ? Color.argb(95, 255, 255, 255) : Color.argb(36, 255, 255, 255));
+                for (int i = 0; i < 3; i++) {
+                    orbPaint.setShader(sphereShaders[i]);
+                    canvas.drawCircle(spCx[i], spCy[i], spR[i], orbPaint);
+                    canvas.drawCircle(spCx[i], spCy[i], spR[i], rimPaint);
+                }
+            }
+            orbPaint.setShader(null);
         }
     }
 
