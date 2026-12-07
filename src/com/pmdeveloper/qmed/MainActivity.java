@@ -80,6 +80,7 @@ public class MainActivity extends Activity implements ProEntitlementManager.List
     private long nativeHandle = 0L;
     private QMedModelManager modelManager;
     private ProEntitlementManager proManager;
+    private AdMobRewardedManager adMobManager;
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
     private Uri pendingCameraUri;
 
@@ -91,6 +92,9 @@ public class MainActivity extends Activity implements ProEntitlementManager.List
         lightTheme = getSharedPreferences(PREFS, MODE_PRIVATE).getBoolean(KEY_LIGHT, true);
         modelManager = new QMedModelManager(this);
         proManager = new ProEntitlementManager(this, this);
+        if (!ProEntitlementManager.isPro(this)) {
+            adMobManager = new AdMobRewardedManager(this);
+        }
 
         applySystemBars();
         rebuildUi();
@@ -1005,6 +1009,18 @@ public class MainActivity extends Activity implements ProEntitlementManager.List
 
         boolean isPro = ProEntitlementManager.isPro(this);
         String price = ProEntitlementManager.getDisplayPrice(this);
+        if (!isPro) {
+            sheet.addView(actionButton(R.drawable.ic_play, t("Watch Ad for +2 Free Credits"), false, v -> {
+                dlg.dismiss();
+                if (adMobManager == null) adMobManager = new AdMobRewardedManager(this);
+                adMobManager.showRewardedAd(this, () -> {
+                    DailyQuotaManager.grantBonus(this, 2);
+                    rebuildUi();
+                    Toast.makeText(this, t("Earned +2 free credits!"), Toast.LENGTH_LONG).show();
+                }, msg -> Toast.makeText(this, msg, Toast.LENGTH_SHORT).show());
+            }));
+            sheet.addView(spaceV(8));
+        }
         sheet.addView(actionButton(R.drawable.ic_crown,
                 isPro ? t("QMed Pro Active (Unlimited)") : tf("Unlock QMed Pro (%s Lifetime)", price),
                 !isPro, v -> { dlg.dismiss(); if (!isPro) showProPaywallDialog(); }));
@@ -1069,7 +1085,7 @@ public class MainActivity extends Activity implements ProEntitlementManager.List
         String[] perks = {
                 t("Unlimited Thai & English pill bag OCR scans"),
                 t("1-tap Caregiver Schedule Card PNG for LINE family groups"),
-                t("100% private health records — zero cloud servers, zero ads")
+                t("Ad-free forever — 100% private health records on device")
         };
         for (String pk : perks) {
             LinearLayout row = new LinearLayout(this);
@@ -1086,6 +1102,16 @@ public class MainActivity extends Activity implements ProEntitlementManager.List
             box.addView(spaceV(6));
         }
 
+        box.addView(spaceV(8));
+        box.addView(actionButton(R.drawable.ic_play, t("Watch Ad for +2 Free Credits"), false, v -> {
+            dlg.dismiss();
+            if (adMobManager == null) adMobManager = new AdMobRewardedManager(this);
+            adMobManager.showRewardedAd(this, () -> {
+                DailyQuotaManager.grantBonus(this, 2);
+                rebuildUi();
+                Toast.makeText(this, t("Earned +2 free credits!"), Toast.LENGTH_LONG).show();
+            }, msg -> Toast.makeText(this, msg, Toast.LENGTH_SHORT).show());
+        }));
         box.addView(spaceV(8));
         box.addView(actionButton(R.drawable.ic_crown, tf("Buy Lifetime Pro (%s)", price), true, v -> {
             dlg.dismiss();

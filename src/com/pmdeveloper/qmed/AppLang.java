@@ -92,12 +92,16 @@ public final class AppLang {
         m.put("Care for your whole family offline — unlimited Rx label scans, caregiver PNG cards & smart slot reminders.", "ดูแลคนที่คุณรักแบบออฟไลน์เต็มรูปแบบ — สแกนซองยาไม่จำกัด แชร์ตารางยาเข้า LINE และแจ้งเตือนครบทุกมื้อ");
         m.put("Unlimited Thai & English pill bag OCR scans", "สแกนฉลากยาไทย/อังกฤษได้ไม่จำกัดจำนวนครั้ง");
         m.put("1-tap Caregiver Schedule Card PNG for LINE family groups", "ส่งออกการ์ดตารางยา PNG สวยอ่านง่าย ส่งให้พ่อแม่/ผู้ดูแลใน LINE");
-        m.put("100% private health records — zero cloud servers, zero ads", "เก็บข้อมูลสุขภาพบนเครื่อง 100% ปลอดภัย ไม่มีโฆษณา");
+        m.put("Ad-free forever — 100% private health records on device", "เก็บข้อมูลสุขภาพบนเครื่อง 100% ไร้โฆษณาถาวร");
         m.put("Buy Lifetime Pro (%s)", "ซื้อสิทธิ์ Pro ตลอดชีพ (%s)");
 
         m.put("Checking Play Store...", "กำลังตรวจสอบ Play Store...");
         m.put("Play Store unavailable offline — check connection to buy or restore", "ไม่สามารถเชื่อมต่อ Play Store ได้ — กรุณาเช็กอินเทอร์เน็ตเพื่อซื้อหรือกู้คืนสิทธิ์");
         m.put("Pro license restored!", "กู้คืนสิทธิ์ Pro เรียบร้อยแล้ว!");
+        m.put("Pro unlocked!", "ปลดล็อกสิทธิ์ Pro เรียบร้อยแล้ว!");
+        m.put("Watch Ad for +2 Free Credits", "ดูโฆษณาสั้น รับเพิ่ม +2 ครั้งฟรี");
+        m.put("Earned +2 free credits!", "รับสิทธิ์เพิ่มฟรี +2 ครั้งแล้ว!");
+        m.put("Ad loading... please try again in a moment", "กำลังโหลดโฆษณา กรุณาลองอีกครั้งสักครู่");
         m.put("No previous purchase found for this Google account", "ไม่พบประวัติการสั่งซื้อในบัญชี Google นี้");
         m.put("Camera permission is required to scan pill labels", "ต้องอนุญาตใช้กล้องเพื่อถ่ายรูปซองยา");
         m.put("Daily free limit (5/5) reached — Unlock Pro for unlimited scans", "ใช้สิทธิ์สแกนฟรีครบ 5 ครั้งวันนี้แล้ว — ปลดล็อก Pro เพื่อสแกนไม่จำกัด");

@@ -24,8 +24,8 @@ import java.util.List;
  */
 public class ProEntitlementManager {
     public static final String PRODUCT_ID = "qmed_pro_lifetime";
-    public static final String FALLBACK_PRICE_TH = "฿129";
-    public static final String FALLBACK_PRICE_EN = "$3.99";
+    public static final String FALLBACK_PRICE_TH = "฿49";
+    public static final String FALLBACK_PRICE_EN = "$1.49";
 
     private static final String PREFS = "qmed_pro_prefs";
     private static final String KEY_IS_PRO = "is_pro";
@@ -80,7 +80,13 @@ public class ProEntitlementManager {
                 .enablePendingPurchases(PendingPurchasesParams.newBuilder().enableOneTimeProducts().build())
                 .setListener((br, purchases) -> {
                     if (br.getResponseCode() == BillingClient.BillingResponseCode.OK && purchases != null) {
-                        handlePurchases(purchases, true);
+                        boolean owned = handlePurchases(purchases, true);
+                        if (owned) {
+                            setProCached(true);
+                            if (listener != null) {
+                                main.post(() -> listener.onBillingMessage(AppLang.t(activity, "Pro unlocked!")));
+                            }
+                        }
                     }
                 })
                 .build();
